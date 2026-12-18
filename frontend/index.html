@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGestión | Gestión de vehículos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+
+    <header class="encabezado">
+
+        <div class="marca-sistema">
+
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="30" height="30"
+                    fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M5 17h14M5 17v2H3v-7l2-5h14l2 5v7h-2v-2"/>
+                    <path d="M3 12h18M7 15h2m6 0h2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1>AutoGestión</h1>
+                <p>Sistema de administración vehicular</p>
+            </div>
+
+        </div>
+
+        <div id="estadoConexion" class="estado" role="status">
+            Conectando...
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Seccion de bienvenida -->
+
+        <section class="bienvenida">
+
+            <div class="texto-bienvenida">
+
+                <span>PANEL DE ADMINISTRACIÓN</span>
+
+                <h2>Gestiona tus vehículos</h2>
+
+                <p>
+                    Consulta, registra y administra tus vehículos
+                    desde un solo lugar.
+                </p>
+
+            </div>
+
+            <!-- Imagen del vehiculo -->
+
+            <div class="contenedor-imagen">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/744/744465.png"
+                    alt="Vehículo"
+                    class="imagen-auto">
+
+            </div>
+
+        </section>
+
+        <!-- Formulario de registro y edicion -->
+
+        <section class="panel" id="panelFormulario">
+
+            <div class="titulo-panel">
+
+                <h2 id="tituloFormulario">Registrar vehículo</h2>
+
+                <p>Completa los datos del vehículo.</p>
+
+            </div>
+
+            <form id="formularioVehiculo">
+
+                <input type="hidden" id="idVehiculo">
+
+                <div class="campos">
+
+                    <!-- Placa -->
+
+                    <div class="campo">
+
+                        <label for="placa">Placa</label>
+
+                        <input
+                            type="text"
+                            id="placa"
+                            maxlength="8"
+                            minlength="8"
+                            pattern="[A-Za-z]{3}-[0-9]{4}"
+                            title="Ingrese una placa con el formato ABC-1234"
+                            placeholder="Ej. PBA-1234"
+                            required>
+
+                    </div>
+
+                    <!-- Marca -->
+
+                    <div class="campo">
+
+                        <label for="marca">Marca</label>
+
+                        <select id="marca" required>
+
+                            <option value="">
+                                Seleccione una marca
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Modelo -->
+
+                    <div class="campo">
+
+                        <label for="modelo">Modelo</label>
+
+                        <select id="modelo" required disabled>
+
+                            <option value="">
+                                Seleccione un modelo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Anio -->
+
+                    <div class="campo">
+
+                        <label for="anio">Año</label>
+
+                        <input
+                            type="number"
+                            id="anio"
+                            min="1950"
+                            step="1"
+                            placeholder="Ej. 2024"
+                            required>
+
+                    </div>
+
+                    <!-- Color -->
+
+                    <div class="campo">
+
+                        <label for="color">Color</label>
+
+                        <select id="color" required>
+
+                            <option value="">
+                                Seleccione un color
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Botones del formulario -->
+
+                <div class="botones-formulario">
+
+                    <button
+                        type="button"
+                        id="btnLimpiar"
+                        class="btn btn-secundario">
+
+                        Limpiar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btnGuardar"
+                        class="btn btn-principal">
+
+                        + Registrar vehículo
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Mensajes de exito y error -->
+
+            <p id="mensaje" role="status"></p>
+
+        </section>
+
+        <!-- Tabla de vehiculos registrados -->
+
+        <section class="panel">
+
+            <div class="titulo-tabla">
+
+                <div class="titulo-panel">
+
+                    <h2>Vehículos registrados</h2>
+
+                    <p>
+                        Administra la información de tus vehículos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Buscador y boton actualizar -->
+
+            <div class="herramientas">
+
+                <div class="buscador">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="buscar"
+                        aria-label="Buscar vehículo"
+                        placeholder="Buscar por placa, marca o modelo...">
+
+                </div>
+
+                <button
+                    type="button"
+                    id="btnActualizar"
+                    class="btn btn-secundario">
+
+                    ↻ Actualizar
+
+                </button>
+
+            </div>
+
+            <!-- Tabla dinamica -->
+
+            <div class="contenedor-tabla">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehículo</th>
+                            <th>Placa</th>
+                            <th>Año</th>
+                            <th>Color</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaVehiculos">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Cantidad de registros -->
+
+            <p id="cantidadResultados" class="cantidad" role="status">
+                Cargando vehículos...
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de pagina -->
+
+    <footer>
+        AutoGestión · Sistema de gestión vehicular
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

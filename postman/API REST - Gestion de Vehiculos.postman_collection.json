@@ -1,0 +1,323 @@
+{
+  "info": {
+    "_postman_id": "e81e2c9a-8c01-4dc8-963b-dc9d6c241d3f",
+    "name": "API REST - Gestion de Vehiculos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60693965",
+    "_collection_link": "https://go.postman.co/collection/60693965-e81e2c9a-8c01-4dc8-963b-dc9d6c241d3f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET - Consultar todos los vehiculos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Consultar vehiculo por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET — Consultar un vehículo inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Registrar vehiculo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-2580\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": 2024,\r\n    \"color\": \"Rojo\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST — Registrar una placa duplicada",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-2580\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": 2024,\r\n    \"color\": \"Rojo\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST — Registrar un año inválido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-3691\",\r\n    \"marca\": \"Ford\",\r\n    \"modelo\": \"Focus\",\r\n    \"anio\": -2020,\r\n    \"color\": \"Negro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST — Registrar un campo vacío",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-3691\",\r\n    \"marca\": \"\",\r\n    \"modelo\": \"Focus\",\r\n    \"anio\": 2020,\r\n    \"color\": \"Negro\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT — Actualizar un vehículo correctamente",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-2580\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": 2025,\r\n    \"color\": \"Azul\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT — Actualizar un vehículo inexistente",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-2580\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": 2025,\r\n    \"color\": \"Azul\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/100",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "100"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT — Actualizar con una placa duplicada",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PBA-1234\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": 2025,\r\n    \"color\": \"Azul\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT — Actualizar con datos inválidos",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"placa\": \"PFR-2580\",\r\n    \"marca\": \"Suzuki\",\r\n    \"modelo\": \"Swift\",\r\n    \"anio\": -2025,\r\n    \"color\": \"Azul\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE — Eliminar un vehículo existente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE — Eliminar un vehículo inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/vehiculos/100",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "vehiculos",
+            "100"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
